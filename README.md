@@ -1,24 +1,8 @@
 # Quant Trading Lab
 
-My step-by-step journey learning quantitative research in Python, from programming fundamentals to a PyTorch-based Bitcoin return prediction project evaluated on a held-out chronological test set.
+Can the three most recent hourly Bitcoin returns predict the direction of the next hour? This project trains a PyTorch return model on 43K+ hourly BTC/USDT observations and evaluates a long/short signal on a chronological holdout of 13K+ observations.
 
-## Overview
-
-This repository documents my progress learning quantitative research and building toward independent, reproducible research projects. It is organized as a record of each step, from Python basics through time-series analysis, predictive modeling, and strategy evaluation.
-
-The featured project asks a focused question: do the three most recent hourly Bitcoin returns contain enough information to predict the direction of the next hourly return, and can that be turned into a simple systematic long/short strategy?
-
-It covers the full research loop on a small scale: data loading, log-return and feature construction, exploratory analysis, model training, signal generation, and out-of-sample evaluation. The results are preliminary, and the limitations below matter as much as the numbers.
-
-## Goals
-
-1. **Finish the series.** Work through all of the [MemLabs](https://www.youtube.com/@memlabs-research) quant research videos, implementing each topic in a notebook here.
-2. **Build my own models.** Move from guided exercises to independent work: my own hypotheses, features, models, and validation.
-3. **Research commodities and energy.** Apply the same workflow to oil, natural gas, and other energy markets, testing ideas such as mean reversion and momentum with realistic transaction costs and walk-forward validation.
-
-## Featured Project: Bitcoin Return Prediction
-
-### Key Results
+## Bitcoin Return Prediction Results
 
 Evaluated on a chronological 70% / 30% train/test split:
 
@@ -90,6 +74,10 @@ where $s_t \in \{-1, +1\}$ is the signal. Cumulative log returns are converted t
 - **Statistical significance.** 50.7% directional accuracy on about 13K observations does not by itself demonstrate a significant predictive edge, and returns are serially dependent.
 - **Market regimes.** Performance has not been checked across high-volatility, low-volatility, trending, or mean-reverting periods.
 - **Execution realism.** This is a simplified simulation and does not show that signals could be executed at the assumed prices.
+
+## Research Roadmap
+
+The repository also includes guided exercises from the [MemLabs quantitative research series](https://www.youtube.com/@memlabs-research). Future work includes walk-forward validation, transaction costs, and applying the workflow to oil and natural gas.
 
 ## Project Structure
 
